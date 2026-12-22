@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Mídia Responsiva, Áudio e Vídeo</title>
+</head>
+
+<body>
+    <!-- --- 4. MÍDIA --- -->
+
+    <!-- <picture>: permite trocar a imagem conforme o tamanho/condição da tela (avaliado de cima para baixo) -->
+    <picture>
+        <!-- Usa capa-p.png quando a largura da tela for até 750px -->
+        <source media="(max-width: 750px)" srcset="imagens/capa-p.png" type="image/png">
+        <!-- Usa capa-m.png quando a largura da tela for até 1050px -->
+        <source media="(max-width: 1050px)" srcset="imagens/capa-m.png" type="image/png">
+        <!-- Fallback obrigatório: imagem padrão caso nenhuma regra anterior se aplique -->
+        <img src="imagens/capa-g.png" alt="Imagem responsiva">
+    </picture>
+
+    <!-- <audio>: player nativo; preload="metadata" baixa só duração/info inicial, controls exibe botões e loop repete -->
+    <audio preload="metadata" controls loop>
+        <source src="midias/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- <video>: player nativo com largura fixa; poster define a capa antes de iniciar a reprodução -->
+    <video controls poster="imagens/poster.png" width="560">
+        <source src="midias/video.mp4" type="video/mp4">
+    </video>
+</body>
+
+</html>
