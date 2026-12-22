@@ -11,6 +11,16 @@ Este espaço tem como objetivo documentar minha trajetória acadêmica, registra
 - 🎯 **Status Atual:** 2º Período
 - 💻 **Foco:** Algoritmos, Desenvolvimento Web, Programação Orientada a Objetos e Estruturação de Sistemas (com foco futuro em Back-end / Full-Stack com Java e Spring Boot).
 
+### 📚 Evolução por Período
+
+#### 1º Período
+- **Fundamentos em Python:** introdução à lógica de programação, estruturas de controle, funções, coleções e tratamento básico de erros.
+- **Prática no Beecrowd:** resolução de exercícios algorítmicos para reforçar raciocínio lógico e entrada/saída de dados.
+
+#### 2º Período
+- **Autoria Web (Front-end):** construção de páginas com **HTML5** semântico, estilização responsiva com **CSS3** (Flexbox, Grid, Media Queries, variáveis) e interatividade inicial com **JavaScript** (tipos, variáveis, DOM e eventos).
+- **Programação Orientada a Objetos (Java):** aplicação dos pilares de POO (encapsulamento, herança, abstração e polimorfismo) com anotações e exercícios práticos.
+
 ---
 
 ## 🗂️ Estrutura do Repositório
