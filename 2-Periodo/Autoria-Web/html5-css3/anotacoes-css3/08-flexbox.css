@@ -1,0 +1,70 @@
+/* --- 8. FLEXBOX (LAYOUT UNIDIMENSIONAL) --- */
+
+.container-flex {
+  /* Ativa o contexto flex no contêiner (filhos diretos viram flex items) */
+  display: flex; /* inline-flex ocupa só a largura necessária na linha */
+
+  /* 1. DIREÇÃO (define o eixo principal / main axis) */
+  flex-direction: row; /* Esquerda -> direita (padrão) */
+  /* flex-direction: row-reverse; */ /* Direita -> esquerda */
+  /* flex-direction: column; */ /* Cima -> baixo */
+  /* flex-direction: column-reverse; */ /* Baixo -> cima */
+
+  /* 2. QUEBRA DE LINHA */
+  flex-wrap: nowrap; /* Tudo em uma linha (padrão) */
+  /* flex-wrap: wrap; */ /* Quebra para a próxima linha quando falta espaço */
+  /* flex-wrap: wrap-reverse; */ /* Quebra de forma invertida */
+
+  /* Atalho: flex-flow: <flex-direction> <flex-wrap>; */
+  /* flex-flow: row wrap; */
+
+  /* 3. ALINHAMENTO NO EIXO PRINCIPAL (justify-content) */
+  justify-content: flex-start; /* Alinha no início do eixo principal */
+  /* justify-content: flex-end; */ /* Alinha no fim do eixo principal */
+  /* justify-content: center; */ /* Centraliza no eixo principal */
+  /* justify-content: space-between; */ /* Cola nas pontas, espaço igual entre itens */
+  /* justify-content: space-around; */ /* Espaço igual ao redor de cada item */
+  /* justify-content: space-evenly; */ /* Espaços exatamente iguais entre itens e bordas */
+
+  /* 4. ALINHAMENTO NO EIXO TRANSVERSAL (align-items) */
+  align-items: stretch; /* Estica os itens para preencher o eixo (padrão sem altura fixa) */
+  /* align-items: flex-start; */ /* Alinha no início do eixo transversal */
+  /* align-items: flex-end; */ /* Alinha no fim do eixo transversal */
+  /* align-items: center; */ /* Centraliza no eixo transversal */
+  /* align-items: baseline; */ /* Alinha pela linha de base do texto */
+
+  /* 5. ALINHAMENTO ENTRE LINHAS (align-content — só atua com flex-wrap + várias linhas) */
+  /* align-content: flex-start; */
+  /* align-content: flex-end; */
+  /* align-content: center; */
+  /* align-content: space-between; */
+  /* align-content: space-around; */
+  /* align-content: stretch; */
+
+  /* 6. ESPAÇAMENTO ENTRE ITENS */
+  gap: 16px; /* Aplica o mesmo espaço entre linhas e colunas */
+  /* row-gap: 16px; */ /* Só entre linhas */
+  /* column-gap: 24px; */ /* Só entre colunas */
+}
+
+/* 7. PROPRIEDADES DOS ITENS FILHOS (flex items) */
+.item-flex {
+  /* flex: <flex-grow> <flex-shrink> <flex-basis>; */
+  flex-grow: 0; /* Quanto o item pode crescer para ocupar espaço livre */
+  flex-shrink: 1; /* Quanto o item pode encolher se faltar espaço */
+  flex-basis: auto; /* Tamanho inicial antes de distribuir espaço livre */
+  /* flex: 1; -> atalho comum para dividir o espaço disponível igualmente */
+  /* flex: 0 0 auto; -> não cresce, não encolhe, mantém o tamanho natural */
+
+  align-self: auto; /* Sobrescreve align-items só neste item (flex-start, center, flex-end, stretch, baseline) */
+  order: 0; /* Muda a ordem visual sem alterar o HTML (valores negativos vêm antes) */
+  /* margin-left: auto; -> empurra o item para o fim do eixo (ex.: botão à direita) */
+}
+
+/* 8. COMBINAÇÃO CLÁSSICA: barra de navegação */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
