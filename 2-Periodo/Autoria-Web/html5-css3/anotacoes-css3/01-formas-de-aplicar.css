@@ -1,0 +1,13 @@
+/* --- 1. FORMAS DE APLICAR CSS --- */
+/* Cascata e prioridade (do menor para o maior peso, sem !important):
+   1. Estilos padrão do navegador (user agent)
+   2. CSS externo (<link rel="stylesheet" href="style.css">) -> padrão recomendado para projetos reais
+   3. CSS interno (<style> no <head>) -> útil para testes rápidos ou exemplos isolados
+   4. CSS inline (style="..." na tag) -> evitar, dificulta manutenção e sobrescreve regras
+   5. !important -> último recurso (evitar em código normal) */
+
+/* Externo: reaproveitamento entre páginas e cache do navegador */
+body {
+  font-family: Arial, Helvetica, sans-serif; /* Pilha de fontes (fallback em cascata) */
+  line-height: 1.5; /* Altura de linha proporcional ao tamanho da fonte */
+}

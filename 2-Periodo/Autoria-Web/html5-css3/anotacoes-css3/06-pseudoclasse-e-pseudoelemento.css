@@ -1,0 +1,36 @@
+/* --- 6. PSEUDOCLASSE (:) E PSEUDOELEMENTO (::) --- */
+/* PSEUDOCLASSES (:): representam um estado ou posição estrutural do elemento */
+
+/* Estados de interação */
+a:link { color: #2563eb; } /* Link ainda não visitado */
+a:visited { color: #7c3aed; } /* Link já visitado */
+a:hover { text-decoration: underline; } /* Quando o mouse passa por cima */
+a:active { opacity: 0.7; } /* No exato momento do clique */
+a:focus-visible { outline: 2px solid #38bdf8; } /* Foco via teclado (acessibilidade) */
+
+/* Estados de formulário */
+input:focus { border-color: #2563eb; } /* Campo selecionado */
+input:disabled { opacity: 0.5; cursor: not-allowed; } /* Campo desabilitado */
+input:checked { accent-color: #2563eb; } /* Checkbox/radio marcado */
+input:valid { border-color: #16a34a; } /* Passou na validação HTML */
+input:invalid { border-color: #dc2626; } /* Não passou na validação HTML */
+
+/* Estruturais (posição entre irmãos) */
+li:first-child { font-weight: 700; } /* Primeiro filho */
+li:last-child { border-bottom: none; } /* Último filho */
+li:nth-child(even) { background-color: #f1f5f9; } /* Itens pares (odd = ímpares, 2n+1, etc.) */
+p:not(.destaque) { color: #334155; } /* Todos os <p> exceto os que têm classe .destaque */
+
+/* PSEUDOELEMENTOS (::): criam ou estilizam partes específicas/virtuais do elemento */
+a::before {
+  content: "→ "; /* Insere conteúdo visual antes do texto (obrigatório ter content) */
+}
+
+a::after {
+  content: " [link]"; /* Insere conteúdo visual depois do texto */
+}
+
+p::first-line { font-weight: 600; } /* Primeira linha do parágrafo */
+p::first-letter { font-size: 1.5rem; } /* Primeira letra (efeito capitular) */
+::selection { background-color: #38bdf8; color: #0f172a; } /* Texto selecionado com o mouse */
+input::placeholder { color: #94a3b8; } /* Texto de dica dentro do input */

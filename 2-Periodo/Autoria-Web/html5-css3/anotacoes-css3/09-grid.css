@@ -1,0 +1,48 @@
+/* --- 9. GRID LAYOUT (LAYOUT BIDIMENSIONAL: LINHAS E COLUNAS) --- */
+
+.grade {
+  display: grid; /* inline-grid ocupa só a largura necessária na linha */
+
+  /* 1. DEFINIÇÃO DE COLUNAS E LINHAS */
+  grid-template-columns: repeat(3, minmax(180px, 1fr)); /* 3 colunas flexíveis (mín. 180px, máx. 1 fração) */
+  /* grid-template-columns: 200px 1fr 2fr; */ /* Fixa + proporcional (fr = fração do espaço livre) */
+  /* grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); */ /* Responsivo automático sem media query */
+  /* grid-template-rows: auto 1fr auto; */ /* Altura das linhas (ex.: header, conteúdo, footer) */
+  /* grid-auto-rows: minmax(100px, auto); */ /* Altura padrão para linhas criadas automaticamente */
+
+  /* 2. ESPAÇAMENTO */
+  gap: 16px; /* Atalho para row-gap e column-gap */
+  /* row-gap: 16px; */
+  /* column-gap: 24px; */
+
+  /* 3. ALINHAMENTO DOS ITENS DENTRO DE CADA CÉLULA */
+  justify-items: stretch; /* Horizontal: start | end | center | stretch */
+  align-items: stretch; /* Vertical: start | end | center | stretch */
+  /* place-items: center; -> atalho para align-items + justify-items */
+
+  /* 4. ALINHAMENTO DA GRADE INTEIRA NO CONTÊINER (quando sobra espaço) */
+  /* justify-content: start | end | center | space-between | space-around | space-evenly; */
+  /* align-content: start | end | center | space-between | space-around | space-evenly; */
+}
+
+/* 5. POSICIONAMENTO DE ITENS FILHOS (por linhas ou span) */
+.item-destaque {
+  grid-column: 1 / 3; /* Começa na linha 1 e vai até a linha 3 (ocupa 2 colunas) */
+  /* grid-column: span 2; -> ocupa 2 colunas a partir de onde estiver */
+  /* grid-row: 1 / 3; -> ocupa 2 linhas */
+  /* justify-self: center; -> sobrescreve justify-items só neste item */
+  /* align-self: center; -> sobrescreve align-items só neste item */
+}
+
+/* 6. ÁREAS NOMEADAS (ótimo para layout de página completa) */
+.layout-pagina {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "topo topo"
+    "menu conteudo"
+    "rodape rodape";
+  min-height: 100vh;
+}
+/* Nos filhos: grid-area: topo; | grid-area: menu; | grid-area: conteudo; | grid-area: rodape; */

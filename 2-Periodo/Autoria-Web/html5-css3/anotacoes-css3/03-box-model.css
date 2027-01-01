@@ -1,0 +1,29 @@
+/* --- 3. MODELO DE CAIXAS (BOX MODEL) --- */
+/* Todo elemento é uma caixa formada por:
+   [ margin ] -> [ border ] -> [ padding ] -> [ content ]
+   Com border-box, width/height incluem padding e border (muito mais previsível). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Evita que padding/border estourem a largura definida */
+  margin: 0; /* Remove margens padrão inconsistentes entre navegadores */
+  padding: 0; /* Remove paddings padrão */
+}
+
+.caixa {
+  width: 300px; /* Largura total (com border-box) */
+  min-height: 120px; /* Cresce se o conteúdo passar, sem cortar */
+  padding: 16px; /* Espaço interno entre borda e conteúdo */
+  border: 2px solid #111827; /* Espessura, estilo (solid/dashed/dotted) e cor */
+  border-radius: 8px; /* Arredonda os cantos */
+  margin: 16px auto; /* 16px em cima/baixo; auto centraliza bloco com largura definida */
+}
+
+/* Colapso de margem (margin collapse):
+   Margens verticais de blocos adjacentes podem se sobrepor (fica a maior),
+   mas em Flexbox/Grid o gap não colapsa dessa forma. */
+.caixa-compacta {
+  max-width: 100%; /* Garante que não estoure telas pequenas */
+  overflow-wrap: break-word; /* Quebra palavras longas/URLs se necessário */
+}

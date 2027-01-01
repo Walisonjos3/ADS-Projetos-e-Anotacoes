@@ -1,0 +1,34 @@
+/* --- 2. CLASSES E IDS --- */
+/* Especificidade (resumo prático):
+   - ID (#id) > Classe (.classe), atributo ([type="text"]), pseudoclasse (:hover) > Tag/pseudoelemento (p, ::before)
+   - Regra geral: use classes para reutilizar estilo; reserve IDs para âncoras/JS ou casos pontuais. */
+
+/* Seletor de ID: único na página, alta especificidade */
+#titulo-principal {
+  text-align: center; /* Centraliza o texto horizontalmente */
+  letter-spacing: -0.02em; /* Ajuste sutil no espaçamento entre letras */
+}
+
+/* Seletor de classe: reutilizável em vários elementos */
+.subtitulo {
+  font-weight: 600; /* Semi-negrito */
+  color: #475569; /* Cinza médio */
+}
+
+/* Combinadores:
+   - Descendente (A B): qualquer B dentro de A (em qualquer nível)
+   - Filho direto (A > B): apenas B que é filho imediato de A
+   - Irmão adjacente (A + B): B logo após A, mesmo pai
+   - Irmãos gerais (A ~ B): qualquer B que venha depois de A, mesmo pai */
+div > p {
+  margin-bottom: 8px; /* Afasta apenas parágrafos filhos diretos de <div> */
+}
+
+h2 + p {
+  margin-top: 4px; /* Espaço curto entre título e primeiro parágrafo */
+}
+
+/* Agrupamento: aplica a mesma regra a múltiplos seletores */
+h1, h2, h3 {
+  line-height: 1.2; /* Títulos mais compactos */
+}

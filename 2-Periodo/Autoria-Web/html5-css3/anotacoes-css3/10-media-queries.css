@@ -1,0 +1,41 @@
+/* --- 10. MEDIA QUERIES (RESPONSIVIDADE MOBILE-FIRST) --- */
+/* No padrão mobile-first, o estilo base já funciona em telas pequenas.
+   As @media (min-width: ...) vão adaptando o layout conforme a tela cresce. */
+
+/* Base (mobile: < 768px) */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+/* Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  .cards {
+    gap: 24px;
+  }
+}
+
+/* Telas grandes (>= 1280px) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+}
+
+/* Outras condições úteis de media query:
+   - max-width: @media (max-width: 767px) { ... } (desktop-first)
+   - orientação: @media (orientation: landscape) { ... } / portrait
+   - tema do sistema: @media (prefers-color-scheme: dark) { ... }
+   - acessibilidade: @media (prefers-reduced-motion: reduce) { ... }
+*/
