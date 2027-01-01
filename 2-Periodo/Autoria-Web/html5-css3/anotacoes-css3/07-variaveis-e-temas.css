@@ -1,0 +1,47 @@
+/* --- 7. VARIÁVEIS CSS (CUSTOM PROPERTIES) E TEMAS --- */
+/* Declaradas geralmente em :root para ficarem disponíveis em toda a página.
+   Usadas com var(--nome) ou var(--nome, valor-fallback). */
+
+:root {
+  /* Cores do tema claro (padrão) */
+  --fundo: #ffffff;
+  --superficie: #f8fafc;
+  --texto: #111827;
+  --texto-suave: #475569;
+  --destaque: #2563eb;
+  --borda: #e2e8f0;
+
+  /* Espaçamentos e bordas reaproveitáveis */
+  --espaco-sm: 8px;
+  --espaco-md: 16px;
+  --espaco-lg: 24px;
+  --raio: 8px;
+}
+
+/* Tema escuro ativado via atributo no HTML (ex.: <html data-tema="escuro">) */
+[data-tema="escuro"] {
+  --fundo: #0f172a;
+  --superficie: #1e293b;
+  --texto: #e2e8f0;
+  --texto-suave: #94a3b8;
+  --destaque: #38bdf8;
+  --borda: #334155;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+.card {
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-md);
+}
+
+/* Fallback: se --cor-custom não existir, usa #2563eb */
+.botao {
+  background-color: var(--cor-custom, #2563eb);
+  color: #ffffff;
+}

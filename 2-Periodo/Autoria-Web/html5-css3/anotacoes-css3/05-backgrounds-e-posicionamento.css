@@ -1,0 +1,40 @@
+/* --- 5. BACKGROUNDS E POSICIONAMENTO --- */
+body {
+  min-height: 100vh; /* Ocupa pelo menos a altura da janela */
+  /* Shorthand background: cor imagem posição / tamanho repetição anexo */
+  background: #0f172a url("imagens/fundo.jpg") center center / cover no-repeat fixed;
+}
+
+.degrade {
+  /* Gradiente linear: direção (to right, to bottom, 135deg) + cores */
+  background-image: linear-gradient(135deg, #38bdf8, #6366f1);
+}
+
+.degrade-radial {
+  background-image: radial-gradient(circle at top, #38bdf8, #0f172a);
+}
+
+/* Posicionamento (position):
+   - static: padrão do fluxo normal (top/left/right/bottom não têm efeito)
+   - relative: fica no fluxo, mas vira referência para filhos absolute e aceita offsets
+   - absolute: sai do fluxo e se ancora no ancestral posicionado mais próximo
+   - fixed: fixa em relação à viewport (ex.: barra/botão flutuante)
+   - sticky: alterna entre relative e fixed conforme a rolagem */
+.pai {
+  position: relative;
+  min-height: 300px;
+}
+
+.filho-centralizado {
+  position: absolute;
+  top: 50%; /* 50% da altura do pai */
+  left: 50%; /* 50% da largura do pai */
+  transform: translate(-50%, -50%); /* Compensa metade do próprio tamanho */
+  /* Nota: em layouts novos, preferir Flexbox/Grid para centralizar. */
+}
+
+.cabecalho-fixo {
+  position: sticky;
+  top: 0;
+  z-index: 10; /* Controla sobreposição no eixo Z */
+}
