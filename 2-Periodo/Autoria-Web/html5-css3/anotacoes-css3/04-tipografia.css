@@ -1,0 +1,39 @@
+/* --- 4. TIPOGRAFIA --- */
+/* Importação de fonte externa (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Fonte local customizada (exemplo de referência):
+@font-face {
+  font-family: 'MinhaFonte';
+  src: url('../fontes/MinhaFonte.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* rem = relativo ao font-size do <html> (raiz) */
+  --tamanho-base: 1rem;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif; /* Usa Poppins; cai em Arial/sans-serif se falhar */
+  font-size: 16px; /* Base de referência (1rem = 16px aqui) */
+  line-height: 1.6; /* Melhora leitura de textos corridos */
+}
+
+h1 {
+  /* clamp(mínimo, preferido, máximo): escala fluida sem quebrar no mobile nem gigante no desktop */
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.texto-secundario {
+  /* em = relativo ao font-size do elemento pai (cuidado com aninhamento cumulativo) */
+  font-size: 0.9em;
+  font-style: italic;
+  text-transform: none; /* Alternativas: uppercase, lowercase, capitalize */
+  text-align: left; /* Alternativas: center, right, justify */
+}
